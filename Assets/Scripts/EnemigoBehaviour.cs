@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Controla el comportamiento básico de un enemigo: avanza en línea recta
-/// hacia la izquierda y se destruye al chocar con el iglu.
+/// hacia la izquierda, daña al iglú al alcanzarlo y se destruye.
 /// </summary>
 public class Enemigo : MonoBehaviour
 {
@@ -10,6 +10,11 @@ public class Enemigo : MonoBehaviour
     /// Velocidad de avance en unidades por segundo. Editable desde el Inspector.
     /// </summary>
     [SerializeField] private float velocidad = 2f;
+
+    /// <summary>
+    /// Puntos de vida que le quita al iglú al chocar con él.
+    /// </summary>
+    [SerializeField] private int dano = 1;
 
     /// <summary>
     /// Se ejecuta una vez por frame. Delega el movimiento en <see cref="Mover"/>.
@@ -30,13 +35,14 @@ public class Enemigo : MonoBehaviour
 
     /// <summary>
     /// Se ejecuta cuando este enemigo entra en el trigger de otro collider.
-    /// Si el otro objeto tiene el tag "Casa", el enemigo se destruye.
+    /// Si el otro objeto tiene el tag "Iglu", le aplica el daño y el enemigo se destruye.
     /// </summary>
     /// <param name="otro">Collider del objeto con el que se produjo el contacto.</param>
     private void OnTriggerEnter2D(Collider2D otro)
     {
-        if (otro.CompareTag("Iglu"))
+        if (otro.CompareTag("Iglu") && otro.TryGetComponent(out Iglu iglu))
         {
+            iglu.RecibirDano(dano);
             Destroy(gameObject);
         }
     }
