@@ -6,7 +6,7 @@ using UnityEngine;
 /// cada enemigo aparece en la posición del spawner con una altura aleatoria
 /// dentro de un rango configurable.
 /// </summary>
-public class Spawner : MonoBehaviour
+public class SpawnerEnemigos : MonoBehaviour
 {
     /// <summary>
     /// Prefab del enemigo que se va a instanciar. Se asigna desde el Inspector.
