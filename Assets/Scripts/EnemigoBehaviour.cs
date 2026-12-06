@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Controla el comportamiento básico de un enemigo: avanza en línea recta
-/// hacia la izquierda, daña al iglú al alcanzarlo y se destruye.
+/// hacia la izquierda, daña al iglú al alcanzarlo, y muere si recibe suficiente daño.
 /// </summary>
 public class Enemigo : MonoBehaviour
 {
@@ -15,6 +15,11 @@ public class Enemigo : MonoBehaviour
     /// Puntos de vida que le quita al iglú al chocar con él.
     /// </summary>
     [SerializeField] private int dano = 1;
+
+    /// <summary>
+    /// Puntos de vida del enemigo. Cuando llegan a cero, el enemigo se destruye.
+    /// </summary>
+    [SerializeField] private int vida = 3;
 
     /// <summary>
     /// Se ejecuta una vez por frame. Delega el movimiento en <see cref="Mover"/>.
@@ -31,6 +36,20 @@ public class Enemigo : MonoBehaviour
     private void Mover()
     {
         transform.Translate(Vector2.left * velocidad * Time.deltaTime);
+    }
+
+    /// <summary>
+    /// Resta vida al enemigo. Si la vida llega a cero o menos, el enemigo se destruye.
+    /// </summary>
+    /// <param name="cantidad">Puntos de vida que se descuentan.</param>
+    public void RecibirDano(int cantidad)
+    {
+        vida -= cantidad;
+
+        if (vida <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 
     /// <summary>

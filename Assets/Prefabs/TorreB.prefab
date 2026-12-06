@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4184293436515014123}
   - component: {fileID: 8261321703868679839}
   - component: {fileID: -2800475676949736757}
+  - component: {fileID: -7099094201736670485}
   m_Layer: 0
   m_Name: TorreB
   m_TagString: Untagged
@@ -108,6 +109,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Torre
   tipo: 0
   color: {r: 1, g: 1, b: 1, a: 1}
+  alcance: 5
+  cadencia: 3
+  dano: 1
+  velocidadProyectil: 10
 --- !u!61 &8261321703868679839
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -166,3 +171,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8191ed518aa1c92448858d6a8be57987, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TorreArrastrable
+--- !u!114 &-7099094201736670485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658373055202142948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be90a7cf02e5f60428e10e60a800427b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorreDisparo
+  proyectilPrefab: {fileID: 1664179107324490288, guid: fb68f3be796049f49967f518986d0eb0, type: 3}
+  altoDeteccion: 0.8
