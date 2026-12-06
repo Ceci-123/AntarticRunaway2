@@ -457,9 +457,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47f18eb5f78a0dc4caeafe23d7598b90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  enemigoPrefab: {fileID: 7063377847319878370, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
+  enemigosPrefabs:
+  - {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
+  - {fileID: 4960799451710042544, guid: 8b7bcbfa9b68f694d971f1f498ff63ec, type: 3}
+  - {fileID: 6154306033677089205, guid: e50f8a4e54a6bd64da6e98c9fc69d361, type: 3}
   intervalo: 2
-  rangoY: 3
 --- !u!4 &545480028
 Transform:
   m_ObjectHideFlags: 0

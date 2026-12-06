@@ -1,16 +1,17 @@
 using UnityEngine;
 
 /// <summary>
-/// Genera enemigos de forma periódica a partir de un prefab.
-/// Cada enemigo aparece en la posición X del spawner (fuera del borde derecho de la pantalla)
-/// y a la altura de un carril elegido al azar entre todos los carriles de la escena.
+/// Genera enemigos de forma periódica. En cada aparición elige al azar un tipo de enemigo
+/// entre los prefabs configurados y un carril entre todos los carriles de la escena.
+/// El enemigo aparece en la posición X del spawner (fuera del borde derecho de la pantalla)
+/// y a la altura del carril elegido.
 /// </summary>
 public class SpawnerEnemigos : MonoBehaviour
 {
     /// <summary>
-    /// Prefab del enemigo que se va a instanciar. Se asigna desde el Inspector.
+    /// Prefabs de enemigo entre los que se elige al azar. Se asignan desde el Inspector.
     /// </summary>
-    [SerializeField] private GameObject enemigoPrefab;
+    [SerializeField] private GameObject[] enemigosPrefabs;
 
     /// <summary>
     /// Segundos que pasan entre la aparición de un enemigo y el siguiente.
@@ -30,7 +31,7 @@ public class SpawnerEnemigos : MonoBehaviour
 
     /// <summary>
     /// Se ejecuta al crearse el objeto. Busca todos los carriles de la escena
-    /// y desactiva el spawner si no encuentra ninguno.
+    /// y desactiva el spawner si no hay carriles o si no hay prefabs de enemigo asignados.
     /// </summary>
     private void Awake()
     {
@@ -39,6 +40,11 @@ public class SpawnerEnemigos : MonoBehaviour
         if (carriles.Length == 0)
         {
             Debug.LogWarning("SpawnerEnemigos: no hay carriles en la escena, no se generarán enemigos.");
+            enabled = false;
+        }
+        else if (enemigosPrefabs == null || enemigosPrefabs.Length == 0)
+        {
+            Debug.LogWarning("SpawnerEnemigos: no hay prefabs de enemigo asignados, no se generarán enemigos.");
             enabled = false;
         }
     }
@@ -59,14 +65,15 @@ public class SpawnerEnemigos : MonoBehaviour
     }
 
     /// <summary>
-    /// Elige un carril al azar e instancia un enemigo en la posición X del spawner,
+    /// Elige un enemigo y un carril al azar, e instancia el enemigo en la posición X del spawner,
     /// a la altura (Y) de ese carril.
     /// </summary>
     private void Spawnear()
     {
+        GameObject prefab = enemigosPrefabs[Random.Range(0, enemigosPrefabs.Length)];
         Carril carril = carriles[Random.Range(0, carriles.Length)];
         Vector3 posicion = new Vector3(transform.position.x, carril.transform.position.y, 0f);
 
-        Instantiate(enemigoPrefab, posicion, Quaternion.identity);
+        Instantiate(prefab, posicion, Quaternion.identity);
     }
 }
