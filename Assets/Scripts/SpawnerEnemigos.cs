@@ -2,9 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Genera enemigos de forma periódica a partir de un prefab.
-/// Se coloca en un objeto vacío ubicado fuera del borde derecho de la pantalla;
-/// cada enemigo aparece en la posición del spawner con una altura aleatoria
-/// dentro de un rango configurable.
+/// Cada enemigo aparece en la posición X del spawner (fuera del borde derecho de la pantalla)
+/// y a la altura de un carril elegido al azar entre todos los carriles de la escena.
 /// </summary>
 public class SpawnerEnemigos : MonoBehaviour
 {
@@ -19,15 +18,30 @@ public class SpawnerEnemigos : MonoBehaviour
     [SerializeField] private float intervalo = 2f;
 
     /// <summary>
-    /// Variación máxima en Y respecto a la posición del spawner.
-    /// El enemigo aparece entre -rangoY y +rangoY. Con 0 siempre aparece en la misma línea.
+    /// Carriles disponibles en la escena. Se buscan automáticamente al iniciar,
+    /// así que un carril nuevo se usa sin configurar nada.
     /// </summary>
-    [SerializeField] private float rangoY = 1f;
+    private Carril[] carriles;
 
     /// <summary>
     /// Tiempo acumulado desde el último enemigo generado.
     /// </summary>
     private float temporizador;
+
+    /// <summary>
+    /// Se ejecuta al crearse el objeto. Busca todos los carriles de la escena
+    /// y desactiva el spawner si no encuentra ninguno.
+    /// </summary>
+    private void Awake()
+    {
+        carriles = FindObjectsByType<Carril>(FindObjectsSortMode.None);
+
+        if (carriles.Length == 0)
+        {
+            Debug.LogWarning("SpawnerEnemigos: no hay carriles en la escena, no se generarán enemigos.");
+            enabled = false;
+        }
+    }
 
     /// <summary>
     /// Se ejecuta una vez por frame. Acumula el tiempo transcurrido y,
@@ -45,13 +59,13 @@ public class SpawnerEnemigos : MonoBehaviour
     }
 
     /// <summary>
-    /// Instancia un enemigo en la posición del spawner, desplazado en Y
-    /// por un valor aleatorio dentro de [-rangoY, rangoY].
+    /// Elige un carril al azar e instancia un enemigo en la posición X del spawner,
+    /// a la altura (Y) de ese carril.
     /// </summary>
     private void Spawnear()
     {
-        float desplazamientoY = Random.Range(-rangoY, rangoY);
-        Vector3 posicion = transform.position + new Vector3(0f, desplazamientoY, 0f);
+        Carril carril = carriles[Random.Range(0, carriles.Length)];
+        Vector3 posicion = new Vector3(transform.position.x, carril.transform.position.y, 0f);
 
         Instantiate(enemigoPrefab, posicion, Quaternion.identity);
     }
