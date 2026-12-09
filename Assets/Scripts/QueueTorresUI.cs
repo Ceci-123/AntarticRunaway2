@@ -2,32 +2,32 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Muestra en pantalla la cola de próximas torres. Cada espacio de la interfaz
-/// se pinta con el color de la torre correspondiente y se actualiza solo
-/// cada vez que el spawner de torres cambia su cola.
+/// Muestra en pantalla la queue de próximas torres. Cada espacio de la interfaz
+/// dibuja el sprite de la torre correspondiente y se actualiza solo
+/// cada vez que el spawner de torres cambia su queue.
 /// Se coloca en el objeto contenedor de los espacios de la UI.
 /// </summary>
 public class QueueTorresUI : MonoBehaviour
 {
     /// <summary>
-    /// Spawner de torres cuya cola se va a mostrar. Se asigna desde el Inspector.
+    /// Spawner de torres cuya queue se va a mostrar. Se asigna desde el Inspector.
     /// </summary>
     [SerializeField] private SpawnerTorres spawner;
 
     /// <summary>
-    /// Imágenes de la UI donde se dibuja cada torre de la cola,
+    /// Imágenes de la UI donde se dibuja cada torre de la queue,
     /// ordenadas de la próxima a la más lejana. Se asignan desde el Inspector.
     /// </summary>
     [SerializeField] private Image[] espacios;
 
     /// <summary>
-    /// Se ejecuta antes del primer frame. Muestra la cola inicial
-    /// y se suscribe al evento que avisa cuando la cola cambia.
+    /// Se ejecuta antes del primer frame. Muestra la queue inicial
+    /// y se suscribe al evento que avisa cuando la queue cambia.
     /// </summary>
     private void Start()
     {
         ActualizarQueue(spawner.ObtenerQueue());
-        spawner.ColaCambiada += ActualizarQueue;
+        spawner.QueueCambiada += ActualizarQueue;
     }
 
     /// <summary>
@@ -38,26 +38,29 @@ public class QueueTorresUI : MonoBehaviour
     {
         if (spawner != null)
         {
-            spawner.ColaCambiada -= ActualizarQueue;
+            spawner.QueueCambiada -= ActualizarQueue;
         }
     }
 
     /// <summary>
-    /// Pinta cada espacio con el color de la torre que le corresponde.
-    /// Si hay más espacios que torres en la cola, los sobrantes se ocultan.
+    /// Dibuja en cada espacio el sprite de la torre que le corresponde.
+    /// Si hay más espacios que torres en la queue, los sobrantes se ocultan.
     /// </summary>
-    /// <param name="cola">Prefabs de las próximas torres, empezando por la siguiente.</param>
-    private void ActualizarQueue(GameObject[] cola)
+    /// <param name="queue">Prefabs de las próximas torres, empezando por la siguiente.</param>
+    private void ActualizarQueue(GameObject[] queue)
     {
         for (int i = 0; i < espacios.Length; i++)
         {
-            bool hayTorre = i < cola.Length && cola[i].TryGetComponent(out Torre torre);
+            Torre torre = null;
+            bool hayTorre = i < queue.Length && queue[i].TryGetComponent(out torre);
 
             espacios[i].enabled = hayTorre;
 
             if (hayTorre)
             {
-                espacios[i].color = cola[i].GetComponent<Torre>().ColorTorre;
+                espacios[i].sprite = torre.Icono;
+                espacios[i].color = Color.white;
+                espacios[i].preserveAspect = true;
             }
         }
     }

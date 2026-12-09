@@ -61,6 +61,11 @@ public class Torre : MonoBehaviour
     /// <summary>
     /// Alcance de detección de la torre, de solo lectura para otros scripts.
     /// </summary>
+
+    /// <summary>
+    /// Sprite de esta torre, tomado de su Sprite Renderer. Se usa para dibujarla en la cola de la UI.
+    /// </summary>
+    public Sprite Icono => TryGetComponent(out SpriteRenderer sr) ? sr.sprite : null;
     public float Alcance => alcance;
 
     /// <summary>

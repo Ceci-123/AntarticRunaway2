@@ -272,8 +272,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 997c03f2b8ddb774da9d63f916ecbe9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QueueTorresUI
-  spawner: {fileID: 0}
-  espacios: []
+  spawner: {fileID: 683825992}
+  espacios:
+  - {fileID: 1510657040}
+  - {fileID: 1896618795}
+  - {fileID: 53985346}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,7 +751,7 @@ MonoBehaviour:
   - {fileID: 2826517097200551323, guid: 88b33e1070723a347982dbe6c57334d8, type: 3}
   intervalo: 5
   anchoArea: 2
-  tamanoCola: 3
+  tamanoQueue: 3
 --- !u!4 &683825993
 Transform:
   m_ObjectHideFlags: 0

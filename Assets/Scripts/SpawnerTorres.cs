@@ -4,9 +4,9 @@ using UnityEngine;
 
 /// <summary>
 /// Genera torres de forma periódica en un área ubicada arriba de la pantalla.
-/// Mantiene una cola con las próximas torres a aparecer: cada vez que se genera una,
-/// se toma la primera de la cola y se agrega una nueva elegida al azar al final.
-/// Avisa mediante un evento cada vez que la cola cambia, para que la UI la dibuje.
+/// Mantiene una queue con las próximas torres a aparecer: cada vez que se genera una,
+/// se toma la primera de la queue y se agrega una nueva elegida al azar al final.
+/// Avisa mediante un evento cada vez que la queue cambia, para que la UI la dibuje.
 /// </summary>
 public class SpawnerTorres : MonoBehaviour
 {
@@ -27,14 +27,14 @@ public class SpawnerTorres : MonoBehaviour
     [SerializeField] private float anchoArea = 2f;
 
     /// <summary>
-    /// Cantidad de torres que se ven en la cola de próximas apariciones.
+    /// Cantidad de torres que se ven en la queue de próximas apariciones.
     /// </summary>
-    [SerializeField] private int tamanoCola = 3;
+    [SerializeField] private int tamanoQueue = 3;
 
     /// <summary>
-    /// Cola con los prefabs de las próximas torres a generar. El primero es el siguiente en aparecer.
+    /// Queue con los prefabs de las próximas torres a generar. El primero es el siguiente en aparecer.
     /// </summary>
-    private readonly Queue<GameObject> cola = new Queue<GameObject>();
+    private readonly Queue<GameObject> queue = new Queue<GameObject>();
 
     /// <summary>
     /// Tiempo acumulado desde la última torre generada.
@@ -42,19 +42,19 @@ public class SpawnerTorres : MonoBehaviour
     private float temporizador;
 
     /// <summary>
-    /// Evento que se dispara cada vez que cambia la cola.
-    /// Envía el contenido actual de la cola, de la próxima torre a la más lejana.
+    /// Evento que se dispara cada vez que cambia la queue.
+    /// Envía el contenido actual de la queue, de la próxima torre a la más lejana.
     /// </summary>
-    public event Action<GameObject[]> ColaCambiada;
+    public event Action<GameObject[]> QueueCambiada;
 
     /// <summary>
-    /// Se ejecuta al crearse el objeto. Llena la cola inicial con torres aleatorias.
+    /// Se ejecuta al crearse el objeto. Llena la queue inicial con torres aleatorias.
     /// </summary>
     private void Awake()
     {
-        for (int i = 0; i < tamanoCola; i++)
+        for (int i = 0; i < tamanoQueue; i++)
         {
-            cola.Enqueue(ElegirTorreAleatoria());
+            queue.Enqueue(ElegirTorreAleatoria());
         }
     }
 
@@ -74,28 +74,28 @@ public class SpawnerTorres : MonoBehaviour
     }
 
     /// <summary>
-    /// Devuelve una copia del contenido actual de la cola.
+    /// Devuelve una copia del contenido actual de la queue.
     /// </summary>
     /// <returns>Arreglo con los prefabs de las próximas torres, empezando por la siguiente.</returns>
     public GameObject[] ObtenerQueue()
     {
-        return cola.ToArray();
+        return queue.ToArray();
     }
 
     /// <summary>
-    /// Saca la primera torre de la cola y la instancia dentro del área.
+    /// Saca la primera torre de la queue y la instancia dentro del área.
     /// Después agrega una nueva torre aleatoria al final y avisa del cambio.
     /// </summary>
     private void Spawnear()
     {
-        GameObject prefab = cola.Dequeue();
+        GameObject prefab = queue.Dequeue();
 
         float desplazamientoX = UnityEngine.Random.Range(-anchoArea / 2f, anchoArea / 2f);
         Vector3 posicion = transform.position + new Vector3(desplazamientoX, 0f, 0f);
         Instantiate(prefab, posicion, Quaternion.identity);
 
-        cola.Enqueue(ElegirTorreAleatoria());
-        ColaCambiada?.Invoke(ObtenerQueue());
+        queue.Enqueue(ElegirTorreAleatoria());
+        QueueCambiada?.Invoke(ObtenerQueue());
     }
 
     /// <summary>
