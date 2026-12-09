@@ -41,6 +41,7 @@ public class TorreDisparo : MonoBehaviour
     {
         torre = GetComponent<Torre>();
         arrastrable = GetComponent<TorreArrastrable>();
+        temporizador = torre.Intervalo;
     }
 
     /// <summary>

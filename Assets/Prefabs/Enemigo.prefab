@@ -179,4 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90395828f582bfd4bad7574af3a26fc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemigo
-  velocidad: 2
+  velocidad: 1
+  dano: 1
+  vida: 3

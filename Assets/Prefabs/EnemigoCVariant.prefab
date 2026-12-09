@@ -50,23 +50,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_Size.x
-      value: 7.26
+      value: 1.3415294
       objectReference: {fileID: 0}
     - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_Size.y
-      value: 7.6
+      value: 1.397666
+      objectReference: {fileID: 0}
+    - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.013512373
+      objectReference: {fileID: 0}
+    - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.033730984
       objectReference: {fileID: 0}
     - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_IsTrigger
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 7.26
+      value: 1.0371429
       objectReference: {fileID: 0}
     - target: {fileID: 5969991544153144734, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 7.6
+      value: 1.0857143
       objectReference: {fileID: 0}
     - target: {fileID: 7063377847319878370, guid: fbe010c388d58974496c14e2ce4dda4f, type: 3}
       propertyPath: m_Name
