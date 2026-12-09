@@ -39,6 +39,11 @@ public class Iglu : MonoBehaviour
     /// Se ejecuta al crearse el objeto. Deja la vida actual en su valor máximo
     /// y se asegura de que el tiempo del juego corra con normalidad.
     /// </summary>
+
+    /// <summary>
+    /// Evento que se dispara cuando la vida del iglú llega a cero y termina la partida.
+    /// </summary>
+    public event Action IgluDestruido;
     private void Awake()
     {
         Time.timeScale = 1f;
@@ -62,12 +67,12 @@ public class Iglu : MonoBehaviour
     }
 
     /// <summary>
-    /// Termina la partida: muestra un mensaje en consola y frena el tiempo del juego.
-    /// Más adelante se reemplaza por una pantalla de derrota con opción de reiniciar.
+    /// Termina la partida: frena el tiempo del juego y avisa a través de
+    /// <see cref="IgluDestruido"/> para que la interfaz muestre la pantalla de derrota.
     /// </summary>
     private void GameOver()
     {
-        Debug.Log("GAME OVER");
         Time.timeScale = 0f;
+        IgluDestruido?.Invoke();
     }
 }
