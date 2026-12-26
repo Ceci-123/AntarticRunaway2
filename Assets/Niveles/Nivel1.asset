@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a980816d4f9c964d9ebf16c3fd41f7f, type: 3}
+  m_Name: Nivel1
+  m_EditorClassIdentifier: Assembly-CSharp::DatosNivel
+  nombre: Nivel1
+  pausaInicial: 3
+  pausaEntreOleadas: 6
+  oleadas:
+  - grupos:
+    - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
+      cantidad: 4
+      intervalo: 3
+    - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
+      cantidad: 6
+      intervalo: 2.5
+  - grupos:
+    - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
+      cantidad: 5
+      intervalo: 2.5
+    - enemigoPrefab: {fileID: 4960799451710042544, guid: 8b7bcbfa9b68f694d971f1f498ff63ec, type: 3}
+      cantidad: 3
+      intervalo: 3
+  - grupos: []

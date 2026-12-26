@@ -732,11 +732,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47f18eb5f78a0dc4caeafe23d7598b90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  enemigosPrefabs:
-  - {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
-  - {fileID: 4960799451710042544, guid: 8b7bcbfa9b68f694d971f1f498ff63ec, type: 3}
-  - {fileID: 6154306033677089205, guid: e50f8a4e54a6bd64da6e98c9fc69d361, type: 3}
-  intervalo: 2
 --- !u!4 &545480028
 Transform:
   m_ObjectHideFlags: 0
@@ -1343,6 +1338,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carril
   margen: 0.5
+--- !u!1 &1118703299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1118703301}
+  - component: {fileID: 1118703300}
+  m_Layer: 0
+  m_Name: ControladorOleadas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1118703300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118703299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04038cd2c56dca74da5f0936ba3f08fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorOleadas
+  nivel: {fileID: 11400000, guid: 8c306c27cbaf3d84bb5da1826c6b43f8, type: 2}
+  spawner: {fileID: 545480027}
+--- !u!4 &1118703301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118703299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.2418, y: 0.00993, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1139849334
 GameObject:
   m_ObjectHideFlags: 0
@@ -2528,3 +2569,4 @@ SceneRoots:
   - {fileID: 553027790}
   - {fileID: 1347021535}
   - {fileID: 1487231759}
+  - {fileID: 1118703301}
