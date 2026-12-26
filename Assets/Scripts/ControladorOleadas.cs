@@ -31,6 +31,13 @@ public class ControladorOleadas : MonoBehaviour
     public event Action NivelCompletado;
 
     /// <summary>
+    /// Nombre del nivel que se está jugando, de solo lectura para otros scripts.
+    /// Devuelve un texto vacío si todavía no se asignó un nivel.
+    /// </summary>
+    public string NombreNivel => nivel != null ? nivel.Nombre : string.Empty;
+
+
+    /// <summary>
     /// Se ejecuta antes del primer frame. Verifica la configuración e inicia el nivel.
     /// </summary>
     private void Start()

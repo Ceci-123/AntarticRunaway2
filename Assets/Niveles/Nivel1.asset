@@ -18,11 +18,11 @@ MonoBehaviour:
   oleadas:
   - grupos:
     - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
-      cantidad: 4
-      intervalo: 3
+      cantidad: 2
+      intervalo: 2
     - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
-      cantidad: 6
-      intervalo: 2.5
+      cantidad: 2
+      intervalo: 2
   - grupos:
     - enemigoPrefab: {fileID: 8919839458256111520, guid: be59b2f814df86b43ba33e06e290a0f3, type: 3}
       cantidad: 5

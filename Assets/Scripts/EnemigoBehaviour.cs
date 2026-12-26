@@ -12,6 +12,12 @@ public class Enemigo : MonoBehaviour
     [SerializeField] private float velocidad = 2f;
 
     /// <summary>
+    /// Posición X por debajo de la cual el enemigo se destruye, para que un enemigo que
+    /// pasó de largo sin tocar el iglú no deje la oleada sin terminar.
+    /// </summary>
+    [SerializeField] private float limiteIzquierdo = -12f;
+
+    /// <summary>
     /// Puntos de vida que le quita al iglú al chocar con él.
     /// </summary>
     [SerializeField] private int dano = 1;
@@ -30,12 +36,18 @@ public class Enemigo : MonoBehaviour
     }
 
     /// <summary>
-    /// Desplaza al enemigo hacia la izquierda según su velocidad,
-    /// usando Time.deltaTime para que sea independiente de los FPS.
+    /// Desplaza al enemigo hacia la izquierda según su velocidad, usando Time.deltaTime
+    /// para que sea independiente de los FPS. Si sale por el lado izquierdo de la pantalla,
+    /// se destruye.
     /// </summary>
     private void Mover()
     {
         transform.Translate(Vector2.left * velocidad * Time.deltaTime);
+
+        if (transform.position.x < limiteIzquierdo)
+        {
+            Destroy(gameObject);
+        }
     }
 
     /// <summary>
