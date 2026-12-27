@@ -49,11 +49,22 @@ public class NivelCompletadoUI : MonoBehaviour
 
     /// <summary>
     /// Muestra el panel de nivel completado y frena el tiempo del juego.
+    /// Deja en la Console su estado de activación y el de cada objeto padre,
+    /// para diagnosticar por qué no se ve.
     /// </summary>
     private void MostrarPanel()
     {
-        Debug.Log("NivelCompletadoUI: panel '" + panel.name + "' activo = " + panel.activeInHierarchy, panel);
         panel.SetActive(true);
         Time.timeScale = 0f;
+
+        Debug.Log("NivelCompletadoUI: activeSelf = " + panel.activeSelf + ", activeInHierarchy = " + panel.activeInHierarchy, panel);
+
+        Transform padre = panel.transform.parent;
+
+        while (padre != null)
+        {
+            Debug.Log("   padre: " + padre.name + ", activo = " + padre.gameObject.activeSelf);
+            padre = padre.parent;
+        }
     }
 }
