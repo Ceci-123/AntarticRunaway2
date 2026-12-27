@@ -2236,6 +2236,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NivelCompletadoUI
   controlador: {fileID: 1118703300}
   panel: {fileID: 1421533463}
+  iglu: {fileID: 1139849338}
 --- !u!114 &1467019449
 MonoBehaviour:
   m_ObjectHideFlags: 0

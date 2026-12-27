@@ -1,43 +1,29 @@
 using UnityEngine;
 
 /// <summary>
-/// Controla la pantalla de nivel completado. Mantiene el panel oculto durante la partida
-/// y lo muestra, frenando el juego, cuando el controlador de oleadas avisa que el nivel terminó.
-/// Se coloca en un objeto que esté siempre activo (por ejemplo, el Canvas),
-/// nunca en el propio panel, porque el panel arranca desactivado.
+/// Controla el panel de "Nivel completado". Se suscribe al evento de fin de nivel
+/// del ControladorOleadas, muestra el panel y pausa el juego, salvo que el iglú
+/// ya haya sido destruido (en ese caso solo debe verse el panel de Game Over).
+/// Debe estar en un objeto siempre activo (el Canvas), nunca dentro del panel.
 /// </summary>
 public class NivelCompletadoUI : MonoBehaviour
 {
-    /// <summary>
-    /// Controlador de oleadas que avisa cuando el nivel termina. Se asigna desde el Inspector.
-    /// </summary>
     [SerializeField] private ControladorOleadas controlador;
-
-    /// <summary>
-    /// Panel que se muestra al completar el nivel. Se asigna desde el Inspector.
-    /// </summary>
     [SerializeField] private GameObject panel;
+    [SerializeField] private Iglu iglu;
 
     /// <summary>
-    /// Se ejecuta antes del primer frame. Oculta el panel y se suscribe
-    /// al evento que avisa cuando el nivel se completa.
+    /// Oculta el panel al comenzar la partida y se suscribe al evento NivelCompletado.
     /// </summary>
     private void Start()
     {
-        if (controlador == null || panel == null)
-        {
-            Debug.LogError("NivelCompletadoUI: falta asignar el Controlador o el Panel en el Inspector.");
-            return;
-        }
-
         panel.SetActive(false);
         controlador.NivelCompletado += MostrarPanel;
-        Debug.Log("NivelCompletadoUI: listo y escuchando.");
     }
 
     /// <summary>
-    /// Se ejecuta al destruirse el objeto. Se desuscribe del evento
-    /// para evitar llamadas a un objeto que ya no existe.
+    /// Se desuscribe del evento para evitar llamadas a un objeto destruido
+    /// (por ejemplo, al reiniciar la escena).
     /// </summary>
     private void OnDestroy()
     {
@@ -48,23 +34,17 @@ public class NivelCompletadoUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Muestra el panel de nivel completado y frena el tiempo del juego.
-    /// Deja en la Console su estado de activación y el de cada objeto padre,
-    /// para diagnosticar por qué no se ve.
+    /// Muestra el panel de nivel completado y pausa el juego.
+    /// No hace nada si el iglú ya fue destruido, para no superponerse con el Game Over.
     /// </summary>
     private void MostrarPanel()
     {
+        if (iglu.VidaActual <= 0)
+        {
+            return;
+        }
+
         panel.SetActive(true);
         Time.timeScale = 0f;
-
-        Debug.Log("NivelCompletadoUI: activeSelf = " + panel.activeSelf + ", activeInHierarchy = " + panel.activeInHierarchy, panel);
-
-        Transform padre = panel.transform.parent;
-
-        while (padre != null)
-        {
-            Debug.Log("   padre: " + padre.name + ", activo = " + padre.gameObject.activeSelf);
-            padre = padre.parent;
-        }
     }
 }
