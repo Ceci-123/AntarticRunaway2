@@ -1,96 +1,64 @@
 using UnityEngine;
 
 /// <summary>
-/// Clases de torre disponibles. Los nombres son provisorios:
-/// se pueden renombrar cuando se definan los roles reales de cada una.
-/// </summary>
-public enum TipoTorre
-{
-    Basica,
-    Rapida,
-    Pesada
-}
-
-/// <summary>
-/// Datos de una torre: su clase, el color del placeholder y sus estadísticas de combate.
-/// Se coloca en cada prefab de torre.
+/// Define los atributos de combate de una torre (alcance, cadencia, daño y velocidad
+/// del proyectil) y expone su ícono para la cola de próximas torres.
+/// No contiene lógica de disparo ni de arrastre: eso lo hacen TorreDisparo y TorreArrastrable.
 /// </summary>
 public class Torre : MonoBehaviour
 {
     /// <summary>
-    /// Clase de esta torre. Se asigna desde el Inspector.
+    /// Etiqueta de clasificación de la torre. No modifica el comportamiento:
+    /// las diferencias entre torres vienen solo de sus valores numéricos.
     /// </summary>
-    [SerializeField] private TipoTorre tipo;
+    public enum TipoTorre { Basica, Rapida, Pesada }
 
-    /// <summary>
-    /// Color del placeholder. También se usa para dibujar la torre en la cola de la UI.
-    /// </summary>
-    [SerializeField] private Color color = Color.white;
+    [Header("Identidad")]
+    [SerializeField] private TipoTorre tipo = TipoTorre.Basica;
 
-    /// <summary>
-    /// Distancia hacia la derecha, en unidades, a la que la torre detecta enemigos.
-    /// </summary>
-    [Header("Disparo")]
+    [Header("Combate")]
     [SerializeField] private float alcance = 6f;
-
-    /// <summary>
-    /// Cantidad de disparos por segundo.
-    /// </summary>
     [SerializeField] private float cadencia = 1f;
-
-    /// <summary>
-    /// Puntos de vida que cada proyectil le quita a un enemigo.
-    /// </summary>
     [SerializeField] private int dano = 1;
-
-    /// <summary>
-    /// Velocidad de los proyectiles, en unidades por segundo.
-    /// </summary>
     [SerializeField] private float velocidadProyectil = 8f;
 
-    /// <summary>
-    /// Clase de esta torre, de solo lectura para otros scripts.
-    /// </summary>
+    private SpriteRenderer spriteRenderer;
+
+    /// <summary>Etiqueta de clasificación de la torre.</summary>
     public TipoTorre Tipo => tipo;
 
-    /// <summary>
-    /// Color de esta torre, de solo lectura para otros scripts.
-    /// </summary>
-    public Color ColorTorre => color;
-
-    /// <summary>
-    /// Alcance de detección de la torre, de solo lectura para otros scripts.
-    /// </summary>
-
-    /// <summary>
-    /// Sprite de esta torre, tomado de su Sprite Renderer. Se usa para dibujarla en la cola de la UI.
-    /// </summary>
-    public Sprite Icono => TryGetComponent(out SpriteRenderer sr) ? sr.sprite : null;
+    /// <summary>Distancia hacia la derecha en la que la torre detecta enemigos.</summary>
     public float Alcance => alcance;
 
+    /// <summary>Disparos por segundo.</summary>
+    public float Cadencia => cadencia;
+
+    /// <summary>Daño que causa cada proyectil.</summary>
+    public int Dano => dano;
+
+    /// <summary>Velocidad con la que viaja el proyectil.</summary>
+    public float VelocidadProyectil => velocidadProyectil;
+
     /// <summary>
-    /// Segundos que pasan entre un disparo y el siguiente, calculados a partir de la cadencia.
+    /// Segundos entre disparos (1 / cadencia). Se limita la cadencia a un mínimo de
+    /// 0.01 para evitar divisiones por cero.
     /// </summary>
     public float Intervalo => 1f / Mathf.Max(cadencia, 0.01f);
 
     /// <summary>
-    /// Daño de cada proyectil, de solo lectura para otros scripts.
+    /// Sprite de la torre, tomado de su SpriteRenderer. Se usa para mostrar la torre
+    /// en la cola de próximas torres. Devuelve null si el objeto no tiene SpriteRenderer.
     /// </summary>
-    public int Dano => dano;
-
-    /// <summary>
-    /// Velocidad de los proyectiles, de solo lectura para otros scripts.
-    /// </summary>
-    public float VelocidadProyectil => velocidadProyectil;
-
-    /// <summary>
-    /// Se ejecuta al crearse el objeto. Pinta el sprite con el color configurado.
-    /// </summary>
-    private void Awake()
+    public Sprite Icono
     {
-        if (TryGetComponent(out SpriteRenderer sr))
+        get
         {
-            sr.color = color;
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponent<SpriteRenderer>();
+            }
+
+            return spriteRenderer != null ? spriteRenderer.sprite : null;
         }
     }
 }
